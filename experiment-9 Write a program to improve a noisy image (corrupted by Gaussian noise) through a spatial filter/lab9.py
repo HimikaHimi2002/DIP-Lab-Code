@@ -1,7 +1,7 @@
 import cv2
 import numpy as np
 
-image = cv2.imread(r'D:\Study\Academic\eight semester\butterfly.jpg', cv2.IMREAD_COLOR)
+image = cv2.imread(r"C:\Users\Ishrat Himika\Downloads\bangladesh_flag_flying_blue_sky.png", cv2.IMREAD_COLOR)
 
 if image is None:
     print("Error: Image not found!")
@@ -17,9 +17,21 @@ noisy = np.clip(noisy, 0, 255).astype(np.uint8)
 
 filtered = cv2.blur(noisy, (5, 5))
 
+# Display images with fixed window size
+
+cv2.namedWindow("Original Colour Image", cv2.WINDOW_NORMAL)
+cv2.namedWindow("Noisy Colour Image", cv2.WINDOW_NORMAL)
+cv2.namedWindow("Noise-Removed Colour Image", cv2.WINDOW_NORMAL)
+
+cv2.resizeWindow("Original Colour Image", 400, 300)
+cv2.resizeWindow("Noisy Colour Image", 400, 300)
+cv2.resizeWindow("Noise-Removed Colour Image", 400, 300)
+
 cv2.imshow("Original Colour Image", image)
 cv2.imshow("Noisy Colour Image", noisy)
 cv2.imshow("Noise-Removed Colour Image", filtered)
+
+print("Press any key inside the window to close...")
 
 cv2.waitKey(0)
 cv2.destroyAllWindows()
