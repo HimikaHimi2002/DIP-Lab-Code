@@ -1,8 +1,7 @@
-
 import cv2
 import numpy as np
 
-image_path = r'D:\Study\Academic\eight semester\butterfly.jpg'
+image_path = r"C:\Users\Ishrat Himika\Downloads\bangladesh_flag_flying_blue_sky.png"
 original_image =cv2.imread(image_path)
 image = cv2.imread(image_path, cv2.IMREAD_GRAYSCALE)
 
@@ -17,6 +16,14 @@ gaussian_noise = np.random.normal(mean, stddev, image.shape).astype(np.float32)
 
 noisy_image = image.astype(np.float32) + gaussian_noise
 noisy_image = np.clip(noisy_image, 0, 255).astype(np.uint8)
+
+cv2.namedWindow("Original Image", cv2.WINDOW_NORMAL)
+cv2.namedWindow("Gray Image", cv2.WINDOW_NORMAL)
+cv2.namedWindow("Noisy Image", cv2.WINDOW_NORMAL)
+
+cv2.resizeWindow("Original Image", 400, 300)
+cv2.resizeWindow("Gray Image", 400, 300)
+cv2.resizeWindow("Noisy Image", 400, 300)
 
 cv2.imshow("Original Image", original_image)
 cv2.imshow("Gray Image", image)
